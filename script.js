@@ -1,163 +1,123 @@
-
-let operands = [],last = null;
+let operands = [], last = null;
 let cleared = false;
-for(let i = 0;i <10; i++){
-const button = document.createElement('button');
-button.classList.add('num')
-button.textContent = i;
-button.addEventListener('click',()=>{
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-    if(cleared){
-        resultDiv.textContent = '';
+
+const buttonsContainer = document.getElementById('buttons');
+const resultDiv = document.querySelector('.disp');
+
+
+for (let i = 0; i < 10; i++) {
+    const button = document.createElement('button');
+    button.textContent = i;
+    button.addEventListener('click', () => {
+        if (cleared) {
+            resultDiv.textContent = '';
+            cleared = false;
+        }
+        if (resultDiv.textContent === 'Result') {
+            resultDiv.textContent = '';
+        }
+        else if (operands[operands.length - 1] === '+' || operands[operands.length - 1] === '-' || operands[operands.length - 1] === '/' || operands[operands.length - 1] === '*') {
+            resultDiv.textContent = '';
+        }
+        resultDiv.textContent += `${i}`;
         cleared = false;
-    }
-    if(resultDiv.textContent === 'Result') {
-        resultDiv.textContent = '';
-    }
-    else if (operands[operands.length - 1] === '+'||operands[operands.length - 1] === '-'||operands[operands.length - 1] === '/'||operands[operands.length - 1] === '*'){
-        resultDiv.textContent = '';
-    }
-    resultDiv.textContent += `${i}`;
-    cleared = false;
-    last = 'i';
-})
-document.body.appendChild(button);
+        last = 'i';
+    });
+    buttonsContainer.appendChild(button);
 }
+
+
 const decimal = document.createElement('button');
 decimal.textContent = '.';
-decimal.addEventListener('click',()=>{
-const resultDiv = document.querySelector('div[style*="display: block"]');
-if(resultDiv.textContent === 'Result') {
-    resultDiv.textContent = '';
-}
-else if (operands[operands.length - 1] === '+'||operands[operands.length - 1] === '-'||operands[operands.length - 1] === '/'||operands[operands.length - 1] === '*'){
-    resultDiv.textContent = '';
-}
-resultDiv.textContent += '.';
-last = '.';
-})
-document.body.appendChild(decimal);
-const  plus = document.createElement('button');
-plus.textContent = '+';
-plus.addEventListener('click',()=>{
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-    if (resultDiv.textContent != 'Result' && last !== '=') {
-        operands.push(parseFloat(resultDiv.textContent));
+decimal.addEventListener('click', () => {
+    if (resultDiv.textContent === 'Result') {
+        resultDiv.textContent = '';
     }
+    else if (operands[operands.length - 1] === '+' || operands[operands.length - 1] === '-' || operands[operands.length - 1] === '/' || operands[operands.length - 1] === '*') {
+        resultDiv.textContent = '';
+    }
+    resultDiv.textContent += '.';
+    last = '.';
+});
+buttonsContainer.appendChild(decimal);
 
-    if(last === '+')return;
-    if(operands[operands.length-1]==='+' || operands[operands.length-1]==='-' || operands[operands.length-1]==='*' || operands[operands.length-1]==='/'){
-        operands.pop();
-    }
-    if(operands.length===3){
-        compute(resultDiv);
-    }
-    operands.push('+');
-    last = '+';
-    console.log(operands);
-})
-document.body.appendChild(plus);
-const minus = document.createElement('button');
-minus.textContent = '-';
-minus.addEventListener('click',()=>{
-    if(last === '-')return;
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-        if (resultDiv.textContent != 'Result' && last !== '=') {
-        operands.push(parseFloat(resultDiv.textContent));
-    }
-    if(operands[operands.length-1]==='+' || operands[operands.length-1]==='-' || operands[operands.length-1]==='*' || operands[operands.length-1]==='/'){
-        operands.pop();
-    }
-    if(operands.length===3){
-        compute(resultDiv);
-    }
-    operands.push('-');
-    last = '-';
-})
-document.body.appendChild(minus);
-const mul = document.createElement('button');
-mul.textContent = '*';
-mul.addEventListener('click',()=>{
-    if(last === '*')return;
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-        if (resultDiv.textContent != 'Result' && last !== '=') {
-        operands.push(parseFloat(resultDiv.textContent));
-    }
-    if(operands[operands.length-1]==='+' || operands[operands.length-1]==='-' || operands[operands.length-1]==='*' || operands[operands.length-1]==='/'){
-        operands.pop();
-    }
-    if(operands.length===3){
-        compute(resultDiv);
-        //operands=[];
-    }
-    operands.push('*');
-    last = '*';
-})
-document.body.appendChild(mul);
-const divd = document.createElement('button');
-divd.textContent = '/';
-divd.addEventListener('click',()=>{
-    if(last === '/')return;
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-        if (resultDiv.textContent != 'Result' && last !== '=') {
-        operands.push(parseFloat(resultDiv.textContent));
-    }
-    if(operands[operands.length-1]==='+' || operands[operands.length-1]==='-' || operands[operands.length-1]==='*' || operands[operands.length-1]==='/'){
-        operands.pop();
-    }
-    if(operands.length===3){
-        compute(resultDiv);
-        // operands=[];
-    }
-    operands.push('/');
-    last = '/';
-})
-document.body.appendChild(divd);
+
+function createOperatorButton(symbol) {
+    const btn = document.createElement('button');
+    btn.textContent = symbol;
+    btn.addEventListener('click', () => {
+        if (last === symbol) return;
+        if (resultDiv.textContent !== 'Result' && last !== '=') {
+            operands.push(parseFloat(resultDiv.textContent));
+        }
+        if (['+', '-', '*', '/'].includes(operands[operands.length - 1])) {
+            operands.pop();
+        }
+        if (operands.length === 3) {
+            compute(resultDiv);
+        }
+        operands.push(symbol);
+        last = symbol;
+    });
+    buttonsContainer.appendChild(btn);
+}
+
+createOperatorButton('+');
+createOperatorButton('-');
+createOperatorButton('*');
+createOperatorButton('/');
+
+
 const equal = document.createElement('button');
 equal.textContent = '=';
-equal.addEventListener('click',()=>{
-    const resultDiv = document.querySelector('div[style*="display: block"]');
-    if(resultDiv.textContent != 'Result') {
+equal.addEventListener('click', () => {
+    if (resultDiv.textContent !== 'Result') {
         operands.push(parseFloat(resultDiv.textContent));
     }
     compute(resultDiv);
     cleared = true;
     last = '=';
-})
-document.body.appendChild(equal);
+});
+buttonsContainer.appendChild(equal);
+
+
 const clear = document.createElement('button');
 clear.textContent = 'Clear';
-clear.addEventListener('click',()=>{
+clear.addEventListener('click', () => {
     cleared = true;
-    const resultDiv = document.querySelector('div[style*="display: block"]');
     resultDiv.textContent = 'Result';
     operands = [];
-})
-document.body.appendChild(clear);
-function compute(resultDiv){
-    //console.log('x');
+});
+buttonsContainer.appendChild(clear);
+
+
+function compute(resultDiv) {
     let res = operands[0];
-    for(let i = 1;i < operands.length;i++){
-        if(operands[i]==='+'){
-            res+=operands[i+1];
+    for (let i = 1; i < operands.length; i++) {
+        if (operands[i] === '+') {
+            res += operands[i + 1];
         }
-        else if (operands[i]==='-') {
-            res-=operands[i+1];
+        else if (operands[i] === '-') {
+            res -= operands[i + 1];
         }
-        else if (operands[i]==='*') {
-            res*=operands[i+1];
+        else if (operands[i] === '*') {
+            res *= operands[i + 1];
         }
-        else if (operands[i]==='/') {
+        else if (operands[i] === '/') {
             if (operands[i + 1] === 0) {
-                //throw new Error("Division by zero is not allowed");
                 resultDiv.textContent = 'NaN';
                 res = 0;
+            } else {
+                res /= operands[i + 1];
             }
-            res /= operands[i + 1];
         }
     }
-    res = parseFloat(res.toFixed(2));    // numeric (not string)
+    res = parseFloat(res.toFixed(2));
     operands = [res];
     resultDiv.textContent = res.toFixed(2);
-
 }
+
+
+document.querySelectorAll('button').forEach(button => {
+    button.classList.add('calculator-buttons');
+});

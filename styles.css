@@ -1,8 +1,87 @@
-body{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    background-color: #f0f0f0;
+/* styles.css - minimal, ready-to-drop in */
+
+/* page centering */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
+
+/* calculator shell */
+.calculator-container {
+  width: 320px;                  /* adjust if you want bigger/smaller */
+  background: #1e1e1e;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* display */
+.disp {
+  background: #0b0b0b;
+  color: #fff;
+  font-size: 1.6rem;
+  padding: 14px 16px;
+  text-align: right;
+  border-radius: 8px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow: inset 0 -4px 12px rgba(255,255,255,0.03);
+  overflow: hidden;
+}
+
+/* buttons grid: 3 columns */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* common button styling (black background for normal buttons) */
+.calculator-buttons {
+  background: #000;             /* black background */
+  color: #fff;
+  border: none;
+  height: 62px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .06s ease, background-color .12s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* touch/press feedback */
+.calculator-buttons:active {
+  transform: scale(0.98);
+}
+
+/* subtle hover */
+.calculator-buttons:hover {
+  background-color: #111;
+}
+
+/* Equal button: orange (targeting second-last button in container)
+   If you add a dedicated class like .equal-button, prefer that instead. */
+#buttons button:nth-last-child(2) {
+  background-color: #ff9500;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Clear button: span full row and red (targeting last button in container)
